@@ -11,7 +11,7 @@ const CHAPTERS = {
   // ──────────────────────────────────────────────────────────
   stats: {
     id: 'stats',
-    title: 'Statistiques & Probabilités',
+    title: 'Statistiques',
     subtitle: 'Chapitre 9',
     color: '#6366f1',
     colorLight: '#e0e7ff',
@@ -19,45 +19,57 @@ const CHAPTERS = {
     icon: '📊',
 
     mindmap: {
-      root: 'Stats & Proba',
+      root: 'Statistiques',
       children: [
         {
-          label: 'Statistiques',
+          label: 'Vocabulaire',
           color: '#6366f1',
           children: [
-            { label: 'Moyenne',     detail: 'x̄ = Σnᵢxᵢ / N' },
-            { label: 'Médiane',     detail: 'Valeur centrale de la série ordonnée' },
-            { label: 'Quartiles',   detail: 'Q1 (25 %), Q3 (75 %), IQ = [Q1 ; Q3]' },
-            { label: 'Variance',    detail: 'V = Σnᵢ(xᵢ − x̄)² / N' },
-            { label: 'Écart-type',  detail: 'σ = √V  (dispersion autour de la moyenne)' },
+            { label: 'Population',   detail: 'Ensemble sur lequel on travaille en statistique' },
+            { label: 'Échantillon',  detail: 'Partie restreinte de la population étudiée' },
+            { label: 'Individu',     detail: 'Élément de la population' },
+            { label: 'Caractère',    detail: 'Particularité commune étudiée (= variable)' },
+            { label: 'Modalités',    detail: 'Valeurs prises par le caractère' },
           ]
         },
         {
-          label: 'Pourcentages',
+          label: 'Types de variables',
           color: '#8b5cf6',
           children: [
-            { label: 'CM augmentation',      detail: 'CM = 1 + a/100  →  ex : +20 % ⟹ CM = 1,20' },
-            { label: 'CM réduction',          detail: 'CM = 1 − r/100  →  ex : −15 % ⟹ CM = 0,85' },
-            { label: 'Évolutions successives',detail: 'CM_total = CM1 × CM2  (on multiplie, jamais on additionne !)' },
-            { label: 'Retrouver Vi',          detail: 'Vi = Vf / CM  (utile pour hors-taxe → TTC)' },
+            { label: 'Qualitatif',  detail: 'Ne s\'exprime pas par un nombre (ex : couleur)' },
+            { label: 'Discret',     detail: 'Valeurs isolées (ex : nombre d\'enfants)' },
+            { label: 'Continu',     detail: 'Valeurs dans un intervalle réel (ex : taille)' },
+            { label: 'Classes',     detail: 'Regroupement des valeurs continues en intervalles' },
           ]
         },
         {
-          label: 'Probabilités',
+          label: 'Effectifs',
           color: '#a855f7',
           children: [
-            { label: 'Équiprobabilité', detail: 'p(A) = Card(A) / Card(Ω)' },
-            { label: 'Complément',      detail: 'p(Ā) = 1 − p(A)' },
-            { label: 'Union',           detail: 'p(A∪B) = p(A) + p(B) − p(A∩B)' },
-            { label: 'Incompatibles',   detail: 'A∩B = ∅  ⟹  p(A∪B) = p(A) + p(B)' },
+            { label: 'Effectif nᵢ',   detail: 'Nombre d\'individus ayant la modalité xᵢ' },
+            { label: 'Effectif total N', detail: 'N = Σnᵢ  (somme de tous les effectifs)' },
+            { label: 'Fréquence fᵢ',  detail: 'fᵢ = nᵢ / N  (∈ [0;1], Σfᵢ = 1)' },
+            { label: 'Eff. cumulés', detail: 'Somme des effectifs jusqu\'à la valeur xᵢ' },
           ]
         },
         {
-          label: 'Fluctuation',
+          label: 'Tendance centrale',
           color: '#7c3aed',
           children: [
-            { label: 'Intervalle 95 %', detail: '[p − 1/√n ; p + 1/√n]' },
-            { label: 'Conditions',      detail: 'n ≥ 25  et  p ∈ [0,2 ; 0,8]' },
+            { label: 'Mode',    detail: 'Valeur d\'effectif le plus élevé (peut être multiple)' },
+            { label: 'Moyenne', detail: 'x̄ = Σnᵢxᵢ / N' },
+            { label: 'Médiane', detail: 'Valeur qui partage la série en deux moitiés égales' },
+          ]
+        },
+        {
+          label: 'Dispersion',
+          color: '#4f46e5',
+          children: [
+            { label: 'Étendue',      detail: 'e = Max − Min' },
+            { label: 'Q1 / Q3',      detail: 'Q1 : 25 % des données ≤ Q1 | Q3 : 75 % ≤ Q3' },
+            { label: 'Écart IQ',     detail: 'Q3 − Q1  (dispersion des 50 % centraux)' },
+            { label: 'Variance V',   detail: 'V = Σnᵢ(xᵢ − x̄)² / N' },
+            { label: 'Écart-type σ', detail: 'σ = √V  (même unité que les données)' },
           ]
         }
       ]
@@ -72,27 +84,26 @@ const CHAPTERS = {
         icon: '🧠',
         type: 'flashcards',
         content: [
-          { front: 'Formule de la moyenne pondérée',         back: 'x̄ = Σnᵢ · xᵢ / N\n\nSomme (effectif × valeur) divisée par l\'effectif total.' },
-          { front: 'Qu\'est-ce que la médiane ?',            back: 'Valeur qui partage la série ordonnée en deux moitiés égales.' },
-          { front: 'Qu\'est-ce que Q1 ?',                   back: 'Premier quartile : valeur telle qu\'au moins 25 % des données sont ≤ Q1.' },
-          { front: 'Formule de la variance',                 back: 'V = Σnᵢ(xᵢ − x̄)² / N' },
-          { front: 'Formule de l\'écart-type',              back: 'σ = √V\n\nPlus σ est petit, plus la série est homogène.' },
-          { front: 'CM pour une augmentation de a %',       back: 'CM = 1 + a/100\n\nEx : +20 % ⟹ CM = 1,20' },
-          { front: 'CM pour une réduction de r %',          back: 'CM = 1 − r/100\n\nEx : −15 % ⟹ CM = 0,85' },
-          { front: 'CM pour des évolutions successives',    back: 'CM_total = CM1 × CM2 × …\n\n⚠️ On multiplie, on n\'additionne JAMAIS les %.' },
-          { front: 'Comment retrouver la valeur initiale ?',back: 'Vi = Vf / CM\n\nEx : prix TTC = 120 €, CM=1,20 ⟹ HT = 120/1,20 = 100 €' },
-          { front: 'Qu\'est-ce qu\'une expérience aléatoire ?', back: 'Expérience reproductible dont le résultat ne peut pas être prédit à l\'avance.' },
-          { front: 'Qu\'est-ce que l\'univers Ω ?',         back: 'Ensemble de tous les résultats possibles de l\'expérience aléatoire.' },
-          { front: 'Formule de p(A) en équiprobabilité',   back: 'p(A) = Card(A) / Card(Ω)\n\n(cas favorables / cas possibles)' },
-          { front: 'p(Ā) = ?',                             back: 'p(Ā) = 1 − p(A)\n\nProbabilité du complément de A.' },
-          { front: 'Formule de p(A ∪ B)',                  back: 'p(A∪B) = p(A) + p(B) − p(A∩B)\n\nSi A et B incompatibles : p(A∪B) = p(A) + p(B)' },
-          { front: 'Intervalle de fluctuation à 95 %',      back: '[p − 1/√n ; p + 1/√n]\n\nConditions : n ≥ 25 et p ∈ [0,2 ; 0,8]' },
-          { front: 'Qu\'est-ce que l\'étendue ?',           back: 'Étendue = valeur max − valeur min\nMesure la dispersion totale de la série.' },
-          { front: 'Qu\'est-ce que l\'intervalle interquartile ?', back: 'IQ = [Q1 ; Q3]\nContient les 50 % centraux des données.\nPlus IQ est petit → série homogène.' },
-          { front: 'p(A ∩ B) si A et B sont incompatibles ?', back: 'p(A ∩ B) = 0\nA et B incompatibles ⟺ A ∩ B = ∅\nIls ne peuvent pas se réaliser en même temps.' },
-          { front: 'Comment calculer 1/√n pour n = 400 ?', back: '1/√400 = 1/20 = 0,05\nInterv. de fluctuation : [p − 0,05 ; p + 0,05]' },
-          { front: 'Qu\'est-ce qu\'un événement certain ?', back: 'Un événement dont la probabilité est 1.\np(Ω) = 1  (l\'univers entier est certain)' },
-          { front: 'Qu\'est-ce qu\'un événement impossible ?', back: 'Un événement dont la probabilité est 0.\np(∅) = 0\n(aucun résultat ne lui correspond)' },
+          { front: 'Qu\'est-ce qu\'une population ?',        back: 'L\'ensemble sur lequel on travaille en statistique.' },
+          { front: 'Qu\'est-ce qu\'un échantillon ?',        back: 'Une partie restreinte de la population, étudiée lorsque la population est trop vaste.' },
+          { front: 'Qu\'est-ce qu\'un individu ?',           back: 'Un élément de la population étudiée.' },
+          { front: 'Qu\'est-ce qu\'un caractère (variable) ?', back: 'La particularité commune que l\'on étudie sur tous les individus.' },
+          { front: 'Qu\'est-ce que les modalités ?',         back: 'Les valeurs prises par le caractère étudié.' },
+          { front: 'Caractère qualitatif vs quantitatif',   back: 'Qualitatif : ne s\'exprime pas par un nombre (ex : couleur)\nQuantitatif : s\'exprime par un nombre ordonné (ex : note)' },
+          { front: 'Caractère discret vs continu',          back: 'Discret : valeurs isolées (ex : nb d\'enfants)\nContinu : valeurs dans un intervalle réel (ex : taille)' },
+          { front: 'Formule de la fréquence fᵢ',            back: 'fᵢ = nᵢ / N\n\nnᵢ = effectif de la modalité\nN = effectif total\nfᵢ ∈ [0 ; 1]  et  Σfᵢ = 1' },
+          { front: 'Qu\'est-ce que le mode ?',              back: 'La valeur du caractère dont l\'effectif est le plus grand.\nUne série peut avoir plusieurs modes.' },
+          { front: 'Formule de la moyenne pondérée',        back: 'x̄ = Σnᵢ · xᵢ / N\n\nou : x̄ = f₁x₁ + f₂x₂ + … + fₖxₖ' },
+          { front: 'Propriété de linéarité de la moyenne', back: 'Si la série (xᵢ) a pour moyenne x̄,\nalors (axᵢ + b) a pour moyenne :\nx̄\' = a · x̄ + b' },
+          { front: 'Définition de la médiane (N impair)',   back: 'Valeur de rang (N+1)/2 dans la série ordonnée.\nElle partage la série en deux moitiés égales.' },
+          { front: 'Définition de la médiane (N pair)',     back: 'Demi-somme des valeurs de rang N/2 et N/2 + 1\ndans la série ordonnée.' },
+          { front: 'Définition de Q1',                      back: 'Premier quartile : la plus petite valeur telle\nqu\'au moins 25 % des données lui soient ≤.' },
+          { front: 'Définition de Q3',                      back: 'Troisième quartile : la plus petite valeur telle\nqu\'au moins 75 % des données lui soient ≤.' },
+          { front: 'Formule de l\'étendue',                 back: 'e = Max − Min\n\nDifférence entre la plus grande et la plus petite valeur.' },
+          { front: 'Intervalle interquartile',              back: '[Q1 ; Q3]\nContient au moins 50 % des données.\nMesure la dispersion autour de la médiane.' },
+          { front: 'Écart interquartile',                   back: 'Q3 − Q1\n\nPlus il est petit, plus les 50 % centraux sont concentrés.' },
+          { front: 'Formule de la variance V',              back: 'V = Σnᵢ(xᵢ − x̄)² / N\n\nMoyenne des carrés des écarts à la moyenne.' },
+          { front: 'Formule de l\'écart-type σ',            back: 'σ = √V\n\nMême unité que les données.\nPlus σ est petit → série homogène.' },
         ]
       },
 
@@ -105,34 +116,28 @@ const CHAPTERS = {
         type: 'qcm',
         content: [
           {
+            question: "Le nombre d'élèves ayant obtenu la note 8 dans une classe est appelé…",
+            options: ["La fréquence de la note 8", "L'effectif de la note 8", "La modalité de la note 8"],
+            answer: 1,
+            explanation: "L'effectif nᵢ est le nombre d'individus ayant une modalité donnée. La fréquence est le rapport effectif/total."
+          },
+          {
+            question: "Un caractère est dit « continu » lorsque…",
+            options: ["Il ne peut prendre qu'un nombre fini de valeurs isolées", "Ses valeurs appartiennent à tout un intervalle réel", "Il ne s'exprime pas par un nombre"],
+            answer: 1,
+            explanation: "Un caractère continu prend ses valeurs dans un intervalle réel (ex : taille, poids, temps). On regroupe alors les données en classes."
+          },
+          {
             question: "Que mesure l'écart-type σ d'une série statistique ?",
             options: ["La valeur la plus fréquente", "La dispersion des données autour de la moyenne", "La valeur centrale de la série"],
             answer: 1,
             explanation: "L'écart-type mesure à quel point les données s'éloignent de la moyenne. Plus σ est petit, plus les données sont regroupées → série homogène."
           },
           {
-            question: "Si CM = 1,25, que s'est-il passé à la valeur ?",
-            options: ["Elle a diminué de 25 %", "Elle a augmenté de 1,25 %", "Elle a augmenté de 25 %"],
-            answer: 2,
-            explanation: "CM = 1,25 = 1 + 0,25, donc augmentation de 25 %. Si CM > 1 → augmentation ; si CM < 1 → diminution."
-          },
-          {
             question: "L'intervalle interquartile [Q1 ; Q3] contient…",
             options: ["25 % des données", "50 % des données", "75 % des données"],
             answer: 1,
-            explanation: "Q1 coupe à 25 %, Q3 à 75 %. L'intervalle [Q1 ; Q3] regroupe donc les 50 % des données centrales."
-          },
-          {
-            question: "Que signifie « A et B incompatibles » ?",
-            options: ["p(A) = p(B)", "A ∩ B = ∅ (ils ne peuvent pas se produire ensemble)", "A ∪ B = Ω"],
-            answer: 1,
-            explanation: "Incompatibles ↔ A ∩ B = ∅ : les deux événements ne peuvent pas se réaliser simultanément."
-          },
-          {
-            question: "On augmente un prix de 10 %, puis on le diminue de 10 %. Le résultat est…",
-            options: ["Identique au prix initial", "Légèrement inférieur au prix initial (−1 %)", "Légèrement supérieur"],
-            answer: 1,
-            explanation: "CM = 1,1 × 0,9 = 0,99. Le prix final est 99 % du prix initial → perte de 1 %. Les % ne s'annulent jamais !"
+            explanation: "Q1 coupe à 25 %, Q3 à 75 %. L'intervalle [Q1 ; Q3] regroupe les 50 % des données centrales."
           },
           {
             question: "Deux séries ont la même moyenne. Laquelle est « plus homogène » ?",
@@ -141,28 +146,34 @@ const CHAPTERS = {
             explanation: "Un petit écart-type signifie que les valeurs sont proches de la moyenne → série plus régulière/homogène."
           },
           {
-            question: "En équiprobabilité, p(Ω) = ?",
-            options: ["0", "1/n (avec n = Card(Ω))", "1"],
-            answer: 2,
-            explanation: "L'événement certain (l'univers entier Ω) a toujours une probabilité égale à 1."
+            question: "La somme de toutes les fréquences d'une série statistique est toujours égale à…",
+            options: ["N (l'effectif total)", "1", "100"],
+            answer: 1,
+            explanation: "Σfᵢ = Σ(nᵢ/N) = (Σnᵢ)/N = N/N = 1. Exprimées en pourcentages, les fréquences totalisent 100 %."
           },
           {
-            question: "Une série a une moyenne de 15 et un écart-type de 0. Que peut-on dire ?",
-            options: ["Toutes les valeurs sont différentes", "Toutes les valeurs sont égales à 15", "La série est très dispersée"],
+            question: "Une série a une moyenne de 12 et un écart-type de 0. Que peut-on dire ?",
+            options: ["Toutes les valeurs sont différentes", "Toutes les valeurs sont égales à 12", "La série est très dispersée"],
             answer: 1,
-            explanation: "σ = 0 signifie qu'il n'y a aucune dispersion : toutes les valeurs sont identiques et égales à la moyenne."
+            explanation: "σ = 0 signifie aucune dispersion : toutes les valeurs sont identiques et égales à la moyenne."
           },
           {
-            question: "Quel coefficient multiplicateur correspond à une réduction de 40 % ?",
-            options: ["0,4", "0,6", "1,4"],
+            question: "Dans une série, la médiane Me est la valeur telle que…",
+            options: ["Elle a l'effectif le plus grand", "50 % des valeurs lui sont inférieures ou égales", "Elle est égale à la moyenne"],
             answer: 1,
-            explanation: "Réduction de 40 % → CM = 1 − 0,40 = 0,60. On multiplie par 0,6, pas par 0,4 !"
+            explanation: "La médiane partage la série ordonnée en deux moitiés de même effectif. Elle n'est pas forcément égale à la moyenne."
           },
           {
-            question: "Si p(A) = 0,7, alors p(Ā) = ?",
-            options: ["0,7", "0,3", "1,7"],
+            question: "L'étendue d'une série mesure…",
+            options: ["La dispersion autour de la moyenne", "La différence entre la plus grande et la plus petite valeur", "La concentration des 50 % centraux"],
             answer: 1,
-            explanation: "p(Ā) = 1 − p(A) = 1 − 0,7 = 0,3. Les probabilités d'un événement et de son complémentaire s'additionnent à 1."
+            explanation: "Étendue = Max − Min. Elle tient compte uniquement des valeurs extrêmes et est sensible aux valeurs aberrantes."
+          },
+          {
+            question: "Quelle propriété utilise-t-on si toute la série est augmentée de 3 points ?",
+            options: ["La variance est aussi augmentée de 3", "La moyenne augmente de 3, l'écart-type reste inchangé", "La médiane reste inchangée"],
+            answer: 1,
+            explanation: "Linéarité de la moyenne : x̄' = x̄ + 3. Mais l'écart-type mesure une dispersion relative → ajouter une constante ne change pas la dispersion."
           },
         ]
       },
@@ -180,80 +191,80 @@ const CHAPTERS = {
             answer: 11.67,
             tolerance: 0.05,
             unit: "",
-            hint: "Additionne toutes les notes puis divise par leur nombre.",
+            hint: "Additionne toutes les notes puis divise par leur nombre (6).",
             solution: "(8 + 12 + 15 + 10 + 14 + 11) / 6 = 70 / 6 ≈ 11,67"
           },
           {
-            question: "Série ordonnée : 3, 5, 7, 9, 11, 13.\nQuelle est la médiane ?",
+            question: "Série ordonnée : 3, 5, 7, 9, 11, 13 (N = 6).\nQuelle est la médiane ?",
             answer: 8,
             tolerance: 0,
             unit: "",
-            hint: "Avec 6 valeurs paires, la médiane = moyenne des 3ᵉ et 4ᵉ valeurs.",
+            hint: "N = 6 (pair) : médiane = moyenne des valeurs de rang 3 et 4.",
             solution: "(7 + 9) / 2 = 8"
           },
           {
-            question: "Un article coûte 80 € HT. TVA à 20 %.\nQuel est le prix TTC (en €) ?",
-            answer: 96,
+            question: "Série : 4, 4, 5, 6, 6, 7, 8, 8, 9, 10 (N = 10).\nCalcule Q1.",
+            answer: 5,
             tolerance: 0,
-            unit: "€",
-            hint: "CM pour +20 % = 1,20. Prix TTC = Prix HT × CM.",
-            solution: "80 × 1,20 = 96 €"
-          },
-          {
-            question: "Ω = {1, 2, 3, 4, 5, 6},  A = {2, 4, 6}.\nCalcule p(A).",
-            answer: 0.5,
-            tolerance: 0.01,
             unit: "",
-            hint: "p(A) = Card(A) / Card(Ω). Compte les éléments.",
-            solution: "p(A) = 3 / 6 = 0,5"
+            hint: "N/4 = 2,5 → non entier → Q1 = valeur de rang immédiatement supérieur à 2,5 = rang 3.",
+            solution: "N/4 = 2,5 → rang 3 → Q1 = 5"
           },
           {
-            question: "p(A) = 0,3  ;  p(B) = 0,5  ;  p(A∩B) = 0,1.\nCalcule p(A∪B).",
-            answer: 0.7,
-            tolerance: 0.01,
+            question: "Même série : 4, 4, 5, 6, 6, 7, 8, 8, 9, 10 (N = 10).\nCalcule Q3.",
+            answer: 8,
+            tolerance: 0,
             unit: "",
-            hint: "p(A∪B) = p(A) + p(B) − p(A∩B)",
-            solution: "0,3 + 0,5 − 0,1 = 0,7"
+            hint: "3N/4 = 7,5 → non entier → Q3 = valeur de rang immédiatement supérieur à 7,5 = rang 8.",
+            solution: "3N/4 = 7,5 → rang 8 → Q3 = 8"
           },
           {
-            question: "Un prix augmente de 20 % puis de 10 %.\nQuel est le CM total ?",
-            answer: 1.32,
-            tolerance: 0.01,
+            question: "Série : 2, 4, 6, 8, 10 (N = 5).\nCalcule la variance V (arrondie au centième).",
+            answer: 8,
+            tolerance: 0.05,
             unit: "",
-            hint: "CM_total = CM1 × CM2",
-            solution: "1,20 × 1,10 = 1,32  (soit +32 % au total)"
+            hint: "Calcule d'abord x̄ = 6, puis V = Σ(xᵢ − x̄)² / N.",
+            solution: "x̄ = 30/5 = 6\nV = [(2−6)²+(4−6)²+(6−6)²+(8−6)²+(10−6)²]/5\n= [16+4+0+4+16]/5 = 40/5 = 8"
           },
           {
-            question: "Série : 4, 4, 6, 8, 8.\nCalcule la moyenne.",
-            answer: 6,
-            tolerance: 0.01,
+            question: "Même série : 2, 4, 6, 8, 10.\nV = 8. Calcule l'écart-type σ (arrondi au centième).",
+            answer: 2.83,
+            tolerance: 0.02,
             unit: "",
-            hint: "Additionne les valeurs et divise par 5.",
-            solution: "(4 + 4 + 6 + 8 + 8) / 5 = 30 / 5 = 6"
+            hint: "σ = √V = √8",
+            solution: "σ = √8 = 2√2 ≈ 2,83"
           },
           {
-            question: "Un article vaut 150 € TTC avec une TVA de 20 %.\nQuel est le prix HT (en €) ?",
-            answer: 125,
-            tolerance: 0.01,
-            unit: "€",
-            hint: "Vi = Vf ÷ CM.  Ici CM = 1,20.",
-            solution: "150 ÷ 1,20 = 125 €"
-          },
-          {
-            question: "Ω = {1, 2, 3, 4, 5, 6, 7, 8}.  B = {2, 4, 6, 8}.\nCalcule p(B̄) (complémentaire de B).",
-            answer: 0.5,
-            tolerance: 0.01,
+            question: "Notes : 5, 7, 7, 8, 9, 10, 10, 10 (N = 8).\nQuel est le mode ?",
+            answer: 10,
+            tolerance: 0,
             unit: "",
-            hint: "p(B) = 4/8, puis p(B̄) = 1 − p(B).",
-            solution: "p(B) = 4/8 = 0,5  →  p(B̄) = 1 − 0,5 = 0,5"
+            hint: "Le mode est la valeur qui apparaît le plus souvent.",
+            solution: "10 apparaît 3 fois → mode = 10"
           },
           {
-            question: "n = 100 et p = 0,4.\nCalcule la borne supérieure de l'intervalle de fluctuation à 95 %.",
-            answer: 0.5,
-            tolerance: 0.01,
+            question: "Série ordonnée : 3, 5, 8, 12, 15, 20 (N = 6).\nCalcule l'étendue.",
+            answer: 17,
+            tolerance: 0,
             unit: "",
-            hint: "Borne sup = p + 1/√n.  1/√100 = ?",
-            solution: "1/√100 = 0,1  →  0,4 + 0,1 = 0,5"
+            hint: "Étendue = Max − Min",
+            solution: "20 − 3 = 17"
+          },
+          {
+            question: "Une série a x̄ = 14 et σ = 2.\nOn ajoute 3 à chaque valeur. Quelle est la nouvelle moyenne ?",
+            answer: 17,
+            tolerance: 0,
+            unit: "",
+            hint: "Linéarité : x̄' = a·x̄ + b avec a = 1, b = 3.",
+            solution: "x̄' = 1 × 14 + 3 = 17"
+          },
+          {
+            question: "Série : 6, 7, 8, 9, 10.\nCalcule la fréquence de la valeur 8 (en %, arrondi à l'entier).",
+            answer: 20,
+            tolerance: 0,
+            unit: "%",
+            hint: "f = nᵢ / N × 100. La valeur 8 apparaît 1 fois sur 5.",
+            solution: "1/5 × 100 = 20 %"
           },
         ]
       },
@@ -273,46 +284,58 @@ const CHAPTERS = {
             explanation: "La série A a un écart-type plus faible → les notes sont plus proches de la moyenne → classe plus homogène."
           },
           {
-            question: "Un article augmente de 50 % puis diminue de 50 %. Comparé au prix initial, le résultat est…",
-            options: ["Identique (les % s'annulent)", "Inférieur de 25 %", "Supérieur de 25 %"],
-            answer: 1,
-            explanation: "CM = 1,5 × 0,5 = 0,75 → perte de 25 % ! C'est le piège classique des évolutions successives."
-          },
-          {
-            question: "p(A) = 0,4 et p(A∪B) = 0,7.\nSi A et B sont incompatibles, que vaut p(B) ?",
-            options: ["0,3", "0,1", "1,1"],
-            answer: 0,
-            explanation: "A et B incompatibles ⟹ p(A∪B) = p(A) + p(B). Donc 0,7 = 0,4 + p(B) ⟹ p(B) = 0,3."
-          },
-          {
             question: "Dans un diagramme en boîte, la « boîte » (le rectangle central) représente…",
             options: ["Les 25 % des valeurs extrêmes basses", "Les 50 % des valeurs centrales [Q1 ; Q3]", "Toutes les valeurs de la série"],
             answer: 1,
-            explanation: "La boîte s'étend de Q1 à Q3 et contient les 50 % centraux. La médiane est tracée à l'intérieur."
-          },
-          {
-            question: "On effectue 10 lancers d'une pièce. Peut-on appliquer l'intervalle de fluctuation ?",
-            options: ["Oui, n = 10 est suffisant", "Non, car n < 25 (condition non remplie)", "Oui, si la pièce est équilibrée"],
-            answer: 1,
-            explanation: "L'intervalle de fluctuation exige n ≥ 25. Avec seulement 10 lancers, la condition n'est pas satisfaite."
+            explanation: "La boîte s'étend de Q1 à Q3 et contient les 50 % centraux. La médiane est tracée à l'intérieur de la boîte."
           },
           {
             question: "Deux séries ont le même écart-type mais des moyennes différentes. Que peut-on dire ?",
-            options: ["Elles sont identiques", "Elles ont la même dispersion relative", "La série avec la plus grande moyenne est plus homogène"],
+            options: ["Elles sont identiques", "Elles ont la même dispersion absolue", "La série avec la plus grande moyenne est plus homogène"],
             answer: 1,
             explanation: "L'écart-type mesure la dispersion absolue. Même σ = même variabilité autour de la moyenne, quelle que soit la valeur de celle-ci."
           },
           {
-            question: "p(A) = 0,6, p(B) = 0,5, p(A∩B) = 0,3.\nA et B sont-ils incompatibles ?",
-            options: ["Oui, car p(A∩B) < p(A)", "Non, car p(A∩B) = 0,3 ≠ 0", "Impossible à dire sans plus d'information"],
+            question: "Série : 2, 5, 7, 9, 12. On souhaite comparer médiane et moyenne. Laquelle utiliser si la série contient une valeur aberrante ?",
+            options: ["La moyenne, car elle utilise toutes les valeurs", "La médiane, car elle est insensible aux valeurs extrêmes", "L'étendue, car elle mesure la dispersion"],
             answer: 1,
-            explanation: "A et B incompatibles ⟺ p(A∩B) = 0. Ici p(A∩B) = 0,3 ≠ 0, donc ils peuvent se réaliser ensemble : ils sont compatibles."
+            explanation: "La médiane est robuste aux valeurs extrêmes (valeurs aberrantes). La moyenne, elle, est influencée par toutes les valeurs, y compris les extrêmes."
           },
           {
-            question: "Une fréquence observée f = 0,55 est-elle dans l'intervalle de fluctuation [0,45 ; 0,65] ?",
-            options: ["Non, elle en est trop proche du centre", "Oui, 0,55 ∈ [0,45 ; 0,65]", "On ne peut pas conclure sans connaître n"],
+            question: "Une série a x̄ = 15 et σ = 4. On multiplie toutes les valeurs par 3.\nQue deviennent x̄ et σ ?",
+            options: ["x̄ = 18, σ = 7  (on ajoute 3)", "x̄ = 45, σ = 12  (on multiplie par 3)", "x̄ = 45, σ = 4  (σ ne change pas)"],
             answer: 1,
-            explanation: "0,45 ≤ 0,55 ≤ 0,65 → la fréquence est dans l'intervalle. Ce résultat est donc cohérent avec p = 0,55 à 95 %."
+            explanation: "La linéarité donne x̄' = 3 × 15 = 45 et σ' = |3| × 4 = 12. Multiplier par une constante change aussi la dispersion."
+          },
+          {
+            question: "Série A : Q1 = 8, Q3 = 14 → écart IQ = 6.\nSérie B : Q1 = 5, Q3 = 17 → écart IQ = 12.\nLaquelle a les 50 % centraux les plus dispersés ?",
+            options: ["Série A (écart IQ = 6)", "Série B (écart IQ = 12)", "Impossible à déterminer sans la moyenne"],
+            answer: 1,
+            explanation: "L'écart interquartile Q3 − Q1 mesure la dispersion des 50 % centraux. Plus il est grand, plus ils sont étalés. Ici Série B est plus dispersée."
+          },
+          {
+            question: "Pour une série de 20 valeurs ordonnées, Q1 se lit à la position…",
+            options: ["Rang 5 exactement", "Entre les rangs 5 et 6 (moyenne)", "Rang 4"],
+            answer: 0,
+            explanation: "N/4 = 20/4 = 5 (entier). Q1 = valeur de rang 5 dans la série ordonnée. Si N/4 n'est pas entier, on prend le rang entier supérieur."
+          },
+          {
+            question: "Une série a une étendue = 0. Que peut-on conclure ?",
+            options: ["Toutes les valeurs sont nulles", "La moyenne est nulle", "Toutes les valeurs sont identiques"],
+            answer: 2,
+            explanation: "Étendue = Max − Min = 0 ⟹ Max = Min → toutes les valeurs sont égales. L'écart-type est aussi 0 dans ce cas."
+          },
+          {
+            question: "Les notes d'une classe : 5, 10, 10, 11, 12, 15, 15, 20.\nQuel est l'indicateur le plus adapté pour résumer la tendance si on sait que les notes 5 et 20 sont des valeurs extrêmes ?",
+            options: ["La moyenne (trop influencée par 5 et 20)", "La médiane (robuste aux extrêmes)", "Le mode (valeur la plus fréquente)"],
+            answer: 1,
+            explanation: "La médiane est robuste : elle n'est pas influencée par les valeurs extrêmes 5 et 20. La moyenne serait tirée vers ces extrêmes."
+          },
+          {
+            question: "Série : 3, 6, 9, 12, 15 (N = 5, x̄ = 9).\nVariance V = Σ(xᵢ − x̄)² / N. Quelle est la valeur de V ?",
+            options: ["6", "18", "10"],
+            answer: 1,
+            explanation: "V = [(3−9)²+(6−9)²+(9−9)²+(12−9)²+(15−9)²]/5 = [36+9+0+9+36]/5 = 90/5 = 18."
           },
         ]
       },
@@ -326,74 +349,74 @@ const CHAPTERS = {
         type: 'qcm',
         content: [
           {
-            question: "Magasin A : deux soldes successifs −20 % puis −30 %.\nMagasin B : −50 % d'un coup.\nLequel est plus avantageux pour le client ?",
-            options: [
-              "Équivalents : les deux font −50 % au total",
-              "Magasin A : CM = 0,8 × 0,7 = 0,56 → −44 % (moins bon)",
-              "Magasin B : CM = 0,5 → −50 % (meilleur pour le client)"
-            ],
-            answer: 2,
-            explanation: "Magasin A : 0,80 × 0,70 = 0,56 → −44 %. Magasin B : −50 %. Le magasin B donne une plus grande réduction totale."
-          },
-          {
-            question: "p(A) = 0,5, n = 100. Intervalle de fluctuation à 95 % = [0,4 ; 0,6].\nOn observe 35 succès sur 100. Que conclure ?",
-            options: [
-              "C'est normal, 35/100 peut s'observer par hasard",
-              "35/100 = 0,35 est hors de [0,4 ; 0,6] → résultat anormal, probable biais",
-              "Il faut augmenter n pour conclure"
-            ],
-            answer: 1,
-            explanation: "La fréquence 0,35 est en dehors de l'intervalle [0,4 ; 0,6]. Ce résultat est statistiquement anormal à 95 % → il y a probablement un biais."
-          },
-          {
-            question: "Un salaire augmente de 15 % puis diminue de 8 %.\nQuel est le pourcentage d'évolution global ?",
-            options: [
-              "+7 % (on additionne 15 % − 8 %)",
-              "+5,8 % (CM = 1,15 × 0,92 = 1,058)",
-              "+6,2 % (CM = 1,15 × 0,92 = 1,062)"
-            ],
-            answer: 1,
-            explanation: "CM = 1,15 × 0,92 = 1,058 → évolution = (1,058 − 1) × 100 = +5,8 %. On ne peut jamais additionner les pourcentages."
-          },
-          {
-            question: "Série : 2, 4, 6, 8, 10. On ajoute 5 à chaque valeur. Quelle affirmation est vraie ?",
+            question: "Série : 2, 4, 6, 8, 10. On ajoute 5 à chaque valeur.\nQuelle affirmation est vraie concernant la nouvelle moyenne et le nouvel écart-type ?",
             options: [
               "La moyenne augmente de 5, l'écart-type reste inchangé",
               "La moyenne et l'écart-type augmentent tous les deux de 5",
               "Seul l'écart-type change"
             ],
             answer: 0,
-            explanation: "Ajouter une constante déplace la moyenne (x̄_new = x̄ + 5) mais ne modifie pas la dispersion. L'écart-type σ reste identique."
+            explanation: "Ajouter une constante b déplace la moyenne (x̄' = x̄ + 5) mais ne modifie pas la dispersion. L'écart-type σ reste identique car les écarts à la moyenne sont inchangés."
           },
           {
-            question: "p(A) = 0,4, p(B) = 0,3, A et B incompatibles.\np(A∪B) = ? et p(A∩B) = ?",
+            question: "Classe A : x̄ = 12, σ = 1,5. Classe B : x̄ = 14, σ = 3.\nUn élève de A a 14 et un élève de B a 14. Qui se démarque le plus de sa classe ?",
             options: [
-              "p(A∪B) = 0,7  et  p(A∩B) = 0,12",
-              "p(A∪B) = 0,7  et  p(A∩B) = 0",
-              "p(A∪B) = 0,1  et  p(A∩B) = 0"
+              "L'élève de A, car 14 est 2 écarts-types au-dessus de la moyenne de A",
+              "L'élève de B, car 14 = la moyenne de B (pas de démarquage)",
+              "Ils se démarquent autant tous les deux"
             ],
-            answer: 1,
-            explanation: "Incompatibles ⟹ p(A∩B) = 0 et p(A∪B) = p(A) + p(B) = 0,4 + 0,3 = 0,7."
+            answer: 0,
+            explanation: "En classe A : (14 − 12)/1,5 ≈ 1,33 écarts-types au-dessus. En classe B : (14 − 14)/3 = 0. L'élève de A se démarque davantage de sa moyenne."
           },
           {
-            question: "Une série vaut x̄ = 12 et σ = 3. On multiplie toutes les valeurs par 2.\nQue deviennent x̄ et σ ?",
+            question: "Série : 1, 3, 5, 7, 9, 11 (N = 6).\nCalcule mentalement médiane, Q1 et Q3. L'intervalle interquartile [Q1 ; Q3] est…",
             options: [
-              "x̄ = 14, σ = 5  (on ajoute 2 à chaque)",
-              "x̄ = 24, σ = 6  (on multiplie par 2)",
-              "x̄ = 24, σ = 3  (σ ne change pas)"
+              "[3 ; 7] → contient 50 % des valeurs",
+              "[3 ; 9] → contient 50 % des valeurs",
+              "[1 ; 11] → contient 100 % des valeurs"
             ],
             answer: 1,
-            explanation: "Multiplier par 2 double la moyenne ET l'écart-type : x̄_new = 24 et σ_new = 6. La dispersion est aussi multipliée par le même facteur."
+            explanation: "Médiane = (5+7)/2 = 6. Q1 : N/4 = 1,5 → rang 2 → Q1 = 3. Q3 : 3N/4 = 4,5 → rang 5 → Q3 = 9. [Q1 ; Q3] = [3 ; 9]."
           },
           {
-            question: "La fréquence observée sur 400 lancers est f = 0,62 pour une pièce supposée équilibrée (p = 0,5).\nL'intervalle de fluctuation est [0,45 ; 0,55]. Quelle conclusion ?",
+            question: "On recueille les tailles (en cm) de 100 élèves. Le caractère 'taille' est…",
             options: [
-              "Le résultat est normal, 0,62 est proche de 0,5",
-              "0,62 est hors de l'intervalle → résultat suspect, la pièce est peut-être truquée",
-              "L'intervalle ne s'applique pas car n = 400 est trop grand"
+              "Qualitatif, car on peut le décrire",
+              "Quantitatif continu, car il prend ses valeurs dans un intervalle réel",
+              "Quantitatif discret, car on peut le mesurer"
             ],
             answer: 1,
-            explanation: "1/√400 = 0,05. Intervalle = [0,45 ; 0,55]. f = 0,62 est hors de cet intervalle → résultat anormal à 95 %. La pièce est probablement biaisée."
+            explanation: "La taille est un nombre réel (peut valoir 168,4 cm par exemple) → caractère quantitatif continu. On regroupe souvent les données en classes ([160 ; 170[ etc.)."
+          },
+          {
+            question: "x̄ = 10 et σ = 2. On transforme chaque valeur xᵢ en yᵢ = 2xᵢ − 3.\nQuelle est la nouvelle moyenne et le nouvel écart-type ?",
+            options: [
+              "x̄' = 17, σ' = 2  (σ inchangé)",
+              "x̄' = 17, σ' = 4  (σ multiplié par 2)",
+              "x̄' = 7, σ' = 4  (x̄ décalée de −3)"
+            ],
+            answer: 1,
+            explanation: "Linéarité : x̄' = 2 × 10 − 3 = 17. Pour l'écart-type : σ' = |2| × σ = 2 × 2 = 4. La constante −3 n'affecte pas la dispersion."
+          },
+          {
+            question: "Série A : 8, 9, 10, 11, 12 (N=5). Série B : 2, 6, 10, 14, 18 (N=5).\nCes deux séries ont la même moyenne (10). Que peut-on dire de leur dispersion ?",
+            options: [
+              "Elles sont aussi dispersées l'une que l'autre",
+              "La série B est plus dispersée (étendue 16 vs 4, σ plus grand)",
+              "La série A est plus dispersée car elle est régulière"
+            ],
+            answer: 1,
+            explanation: "Série A : étendue = 4, σ = √2 ≈ 1,41. Série B : étendue = 16, σ = √32 ≈ 5,66. Même moyenne mais Série B est bien plus dispersée."
+          },
+          {
+            question: "Un tableau donne les effectifs : note 8 (n=3), note 10 (n=7), note 12 (n=5), note 14 (n=5) — total N=20.\nQuelle est la moyenne pondérée ?",
+            options: [
+              "x̄ = 11 (moyenne simple des 4 notes)",
+              "x̄ = 11 (calcul pondéré : (24+70+60+70)/20 = 224/20)",
+              "x̄ = 10,8"
+            ],
+            answer: 1,
+            explanation: "x̄ = (3×8 + 7×10 + 5×12 + 5×14)/20 = (24 + 70 + 60 + 70)/20 = 224/20 = 11,2. La moyenne simple (11) ignore les effectifs différents."
           },
         ]
       }
@@ -401,26 +424,26 @@ const CHAPTERS = {
 
     // ── TEST DE POSITIONNEMENT (2 questions par niveau Bloom) ──
     positioningTest: [
-      { level: 1, question: "Quelle est la formule du CM pour une augmentation de a % ?",
-        options: ["CM = a/100", "CM = 1 + a/100", "CM = 1 − a/100"], answer: 1 },
-      { level: 1, question: "p(Ā) = ?",
-        options: ["p(A) + 1", "1 − p(A)", "p(A) × 2"], answer: 1 },
-      { level: 2, question: "L'écart-type mesure…",
+      { level: 1, question: "Formule de la fréquence fᵢ ?",
+        options: ["fᵢ = nᵢ × N", "fᵢ = nᵢ / N", "fᵢ = N / nᵢ"], answer: 1 },
+      { level: 1, question: "Formule de la variance V ?",
+        options: ["V = Σnᵢ(xᵢ − x̄) / N", "V = Σnᵢ(xᵢ − x̄)² / N", "V = √(Σnᵢxᵢ / N)"], answer: 1 },
+      { level: 2, question: "L'écart-type σ mesure…",
         options: ["La valeur centrale", "La dispersion autour de la moyenne", "La valeur la plus fréquente"], answer: 1 },
-      { level: 2, question: "+10 % puis −10 % donne…",
-        options: ["Identique (0 %)", "−1 %", "+1 %"], answer: 1 },
-      { level: 3, question: "Ω = {1…6}, A = {1,3,5}. p(A) = ?",
-        options: ["1/2", "1/3", "2/3"], answer: 0 },
-      { level: 3, question: "100 € − 15 % = ?",
-        options: ["85 €", "90 €", "115 €"], answer: 0 },
+      { level: 2, question: "L'intervalle interquartile [Q1 ; Q3] contient…",
+        options: ["25 % des données", "50 % des données", "75 % des données"], answer: 1 },
+      { level: 3, question: "Série : 4, 6, 8, 10, 12 (N=5). Quelle est la moyenne ?",
+        options: ["8", "10", "7"], answer: 0 },
+      { level: 3, question: "Série ordonnée : 3, 5, 7, 9 (N=4). Quelle est la médiane ?",
+        options: ["7", "6", "5"], answer: 1 },
       { level: 4, question: "Série A σ=1, Série B σ=4 (même moyenne). Laquelle est plus homogène ?",
         options: ["Série A", "Série B", "Impossible à dire"], answer: 0 },
-      { level: 4, question: "−25 % puis +25 %. Résultat ?",
-        options: ["−6,25 % (inférieur)", "Identique", "+6,25 % (supérieur)"], answer: 0 },
-      { level: 5, question: "p(A)=0,3, p(B)=0,4, p(A∩B)=0,1. p(A∪B) = ?",
-        options: ["0,6", "0,7", "0,8"], answer: 0 },
-      { level: 5, question: "L'intervalle de fluctuation s'applique si…",
-        options: ["n ≥ 10 et p ∈ [0;1]", "n ≥ 25 et p ∈ [0,2 ; 0,8]", "n ≥ 100 toujours"], answer: 1 },
+      { level: 4, question: "On ajoute 5 à chaque valeur d'une série. L'écart-type…",
+        options: ["Augmente de 5", "Ne change pas", "Diminue de 5"], answer: 1 },
+      { level: 5, question: "x̄ = 8, σ = 2. On multiplie par 3. Que devient σ ?",
+        options: ["2", "5", "6"], answer: 2 },
+      { level: 5, question: "Série : 1, 3, 5, 7, 9 (N=5, x̄=5). Quelle est la variance V ?",
+        options: ["4", "8", "2"], answer: 1 },
     ]
   },
 

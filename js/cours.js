@@ -7,110 +7,100 @@
 const COURS = {
 
   // ──────────────────────────────────────────────────────────
-  // CHAPITRE 9 : Statistiques, Pourcentages, Probabilités
+  // CHAPITRE 9 : Statistiques
   // ──────────────────────────────────────────────────────────
   stats: [
 
-    // ── I. STATISTIQUES ──────────────────────────────────────
-    { type: 'titre', niveau: 1, texte: 'I. Statistiques' },
+    // ── I. VOCABULAIRE ────────────────────────────────────────
+    { type: 'titre', niveau: 1, texte: 'I. Vocabulaire' },
 
-    { type: 'def', titre: 'Série statistique',
-      texte: 'Une série statistique étudie un ou plusieurs <strong>caractères</strong> (variables) sur une <strong>population</strong>. À chaque individu <em>i</em> est associée une valeur <em>x<sub>i</sub></em> avec un effectif <em>n<sub>i</sub></em>. L\'<strong>effectif total</strong> est N = Σn<sub>i</sub>.' },
+    { type: 'titre', niveau: 2, texte: 'A. Premières définitions' },
 
-    { type: 'def', titre: 'Types de variables',
-      texte: '<ul><li><strong>Qualitative</strong> : catégories sans ordre (ex : couleur) → diagramme circulaire</li><li><strong>Quantitative discrète</strong> : valeurs isolées (ex : nombre d\'enfants) → diagramme en bâtons</li><li><strong>Quantitative continue</strong> : valeurs regroupées en classes (ex : tailles) → histogramme</li></ul>' },
+    { type: 'def', titre: 'Vocabulaire de base',
+      texte: '<ul><li><strong>Population</strong> : l\'ensemble sur lequel on travaille en statistique.</li><li><strong>Échantillon</strong> : partie de la population étudiée lorsque celle-ci est trop vaste.</li><li><strong>Individu</strong> : un élément de la population.</li><li><strong>Caractère (ou variable)</strong> : la particularité commune que l\'on étudie.</li><li><strong>Modalités</strong> : les valeurs prises par le caractère.</li></ul>' },
 
-    { type: 'titre', niveau: 2, texte: '1. Paramètres de position' },
+    { type: 'titre', niveau: 2, texte: 'B. Qualitatif vs Quantitatif' },
+
+    { type: 'def', titre: 'Caractère qualitatif',
+      texte: 'Si la particularité étudiée <strong>ne s\'exprime pas par un nombre</strong>, il s\'agit d\'un caractère <strong>qualitatif</strong>.<br><br>Exemple : dans une fratrie, être un frère ou une sœur est un caractère qualitatif.' },
+
+    { type: 'def', titre: 'Caractère quantitatif',
+      texte: 'Si la particularité <strong>s\'exprime par un nombre</strong> (que l\'on peut ordonner), il s\'agit d\'un caractère <strong>quantitatif</strong>. La modalité se note x<sub>i</sub>.<br><br>➔ Si les valeurs sont <strong>isolées</strong> → caractère <strong>discret</strong>. (ex : nombre de frères ou sœurs)<br>➔ Si les valeurs couvrent <strong>tout un intervalle réel</strong> → caractère <strong>continu</strong>. (ex : moyenne trimestrielle)' },
+
+    { type: 'def', titre: 'Classes (pour un caractère continu)',
+      texte: 'Les valeurs d\'un caractère continu sont regroupées en <strong>classes</strong>.<br><br>Remarques :<br>• L\'amplitude des classes n\'est pas toujours la même.<br>• On fait en général l\'hypothèse d\'une <strong>répartition uniforme</strong> à l\'intérieur de chaque classe.' },
+
+    { type: 'exemple', titre: 'Exemples de types de caractères',
+      texte: '<ul><li>Couleur des yeux → <strong>qualitatif</strong></li><li>Nombre de frères et sœurs → <strong>quantitatif discret</strong></li><li>Moyenne trimestrielle → <strong>quantitatif continu</strong></li><li>Taille en cm → <strong>quantitatif continu</strong></li></ul>' },
+
+    { type: 'titre', niveau: 2, texte: 'C. Effectifs et fréquence' },
+
+    { type: 'def', titre: 'Effectif et fréquence',
+      texte: '• L\'<strong>effectif</strong> n<sub>i</sub> d\'une modalité : nombre d\'individus ayant cette modalité.<br>• L\'<strong>effectif total</strong> N : nombre total d\'individus. <span class="math">N = Σn<sub>i</sub></span><br>• La <strong>fréquence</strong> f<sub>i</sub> : rapport de l\'effectif au total. <span class="math">f<sub>i</sub> = n<sub>i</sub> / N</span><br><br>Remarques : f<sub>i</sub> ∈ [0 ; 1] (souvent exprimé en %) et Σf<sub>i</sub> = 1.' },
+
+    { type: 'def', titre: 'Série statistique et effectifs cumulés',
+      texte: 'Une <strong>série statistique</strong> est l\'ensemble des résultats d\'une étude : valeurs du caractère et effectifs correspondants. On la représente souvent sous forme d\'un tableau.<br><br>Pour une variable quantitative, on peut calculer les <strong>effectifs cumulés croissants</strong> (somme des effectifs jusqu\'à cette valeur) et les <strong>fréquences cumulées croissantes</strong>.' },
+
+    // ── II. REPRÉSENTATION GRAPHIQUE ─────────────────────────
+    { type: 'titre', niveau: 1, texte: 'II. Représentation graphique' },
+
+    { type: 'def', titre: 'Types de représentations',
+      texte: '<ul><li><strong>Diagramme en bâtons</strong> : pour les séries quantitatives discrètes</li><li><strong>Histogramme</strong> : pour les séries continues (classes)</li><li><strong>Diagramme circulaire</strong> : plutôt pour les séries qualitatives</li></ul>' },
+
+    { type: 'exemple', titre: 'Tableau de distribution (notes sur 10)',
+      texte: 'Voici les notes d\'une classe de 28 élèves :<br><table class="cours-table"><tr><th>Valeur x<sub>i</sub></th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>Total</th></tr><tr><th>Effectif n<sub>i</sub></th><td>3</td><td>4</td><td>6</td><td>6</td><td>6</td><td>2</td><td>1</td><td>28</td></tr><tr><th>Fréquence f<sub>i</sub></th><td>3/28</td><td>4/28</td><td>6/28</td><td>6/28</td><td>6/28</td><td>2/28</td><td>1/28</td><td>1</td></tr><tr><th>Eff. cum. croiss.</th><td>3</td><td>7</td><td>13</td><td>19</td><td>25</td><td>27</td><td>28</td><td>—</td></tr></table>' },
+
+    // ── III. PARAMÈTRES DE TENDANCE CENTRALE ──────────────────
+    { type: 'titre', niveau: 1, texte: 'III. Les paramètres de tendance centrale' },
+
+    { type: 'def', titre: 'Mode',
+      texte: 'Le <strong>mode</strong> d\'une série statistique est une valeur du caractère dont l\'effectif associé est le plus grand.<br><br>Une série peut avoir <strong>plusieurs modes</strong> si plusieurs valeurs partagent le même effectif maximal.' },
 
     { type: 'formule', titre: 'Moyenne',
-      texte: 'Moyenne simple : <span class="math">x̄ = (x₁ + x₂ + … + xₙ) / N</span><br>Moyenne pondérée : <span class="math">x̄ = (n₁x₁ + n₂x₂ + … + nₖxₖ) / N</span><br>Séries combinées : <span class="math">x̄_T = (n₁x̄₁ + n₂x̄₂) / (n₁ + n₂)</span>' },
+      texte: 'La <strong>moyenne</strong> x̄ de la série est :<br><br><span class="math">x̄ = (Σ n<sub>i</sub> · x<sub>i</sub>) / N</span><br><br>3 méthodes équivalentes :<br>• Somme directe des valeurs / N<br>• Moyenne pondérée par les effectifs : <span class="math">x̄ = (n₁x₁ + n₂x₂ + … + nₖxₖ) / N</span><br>• Moyenne pondérée par les fréquences : <span class="math">x̄ = f₁x₁ + f₂x₂ + … + fₖxₖ</span>' },
+
+    { type: 'exemple', titre: 'Calcul de la moyenne (exemple des notes)',
+      texte: 'Avec l\'exemple précédent (N = 28) :<br><br>x̄ = (3×4 + 4×5 + 6×6 + 6×7 + 6×8 + 2×9 + 1×10) / 28<br>= (12 + 20 + 36 + 42 + 48 + 18 + 10) / 28<br>= <strong>186 / 28 ≈ 6,64</strong>' },
+
+    { type: 'attention', titre: 'Moyenne élaguée',
+      texte: 'Si une valeur apparaît de manière exceptionnelle (un 0 par exemple), on peut calculer la moyenne de la série privée de cette valeur. On dit qu\'il s\'agit d\'une <strong>moyenne élaguée</strong>.' },
+
+    { type: 'propriete', titre: 'Linéarité de la moyenne',
+      texte: 'Soient a et b deux réels.<br>Si la série (x<sub>i</sub>) a pour moyenne x̄, alors la série (ax<sub>i</sub> + b) a pour moyenne :<br><br><span class="math">x̄\' = a · x̄ + b</span><br><br>Exemple : si les notes moyennes sont x̄ = 6,64, et que l\'on ajoute 2 points à chacun :<br>x̄\' = 1 × 6,64 + 2 = <strong>8,64</strong>' },
+
+    // ── IV. PARAMÈTRES DE DISPERSION ─────────────────────────
+    { type: 'titre', niveau: 1, texte: 'IV. Les paramètres de dispersion' },
+
+    { type: 'titre', niveau: 2, texte: 'A. Étendue et quartiles' },
+
+    { type: 'def', titre: 'Étendue',
+      texte: 'L\'<strong>étendue</strong> e d\'une série statistique est la différence entre la plus grande valeur (Max) et la plus petite (Min) :<br><br><span class="math">e = Max − Min</span>' },
 
     { type: 'def', titre: 'Médiane',
-      texte: 'La <strong>médiane M<sub>e</sub></strong> est la valeur qui partage la série ordonnée en deux groupes de même effectif.<br>• Si N est impair : valeur de rang (N+1)/2<br>• Si N est pair : moyenne des valeurs de rang N/2 et N/2 + 1' },
+      texte: 'La <strong>médiane</strong> M<sub>e</sub> est une valeur qui partage la population en <strong>deux sous-ensembles de même effectif</strong>.<br><br>En pratique :<br>• Si N est <strong>impair</strong> → valeur de rang (N+1)/2<br>• Si N est <strong>pair</strong> → demi-somme des valeurs de rang N/2 et N/2 + 1' },
 
-    { type: 'exemple', titre: 'Trouver la médiane',
-      texte: 'Série : 3, 5, 7, 9, 11, 13 (N = 6, pair)<br>→ M<sub>e</sub> = (valeur rang 3 + valeur rang 4) / 2 = (7 + 9) / 2 = <strong>8</strong>' },
+    { type: 'def', titre: 'Quartiles Q₁ et Q₃',
+      texte: '<strong>Q₁</strong> (premier quartile) : la plus petite valeur telle qu\'au moins <strong>25 %</strong> des valeurs lui soient inférieures ou égales.<br><strong>Q₃</strong> (troisième quartile) : la plus petite valeur telle qu\'au moins <strong>75 %</strong> des valeurs lui soient inférieures ou égales.<br><br>En pratique :<br>• Si N/4 est entier → Q₁ est la valeur de rang N/4, Q₃ de rang 3N/4<br>• Sinon → valeur de rang <strong>immédiatement supérieur</strong>' },
 
-    { type: 'def', titre: 'Quartiles',
-      texte: '<strong>Q₁</strong> (premier quartile) : la plus petite valeur telle qu\'au moins <strong>25 %</strong> des données sont ≤ Q₁.<br><strong>Q₃</strong> (troisième quartile) : la plus petite valeur telle qu\'au moins <strong>75 %</strong> des données sont ≤ Q₃.<br>L\'<strong>intervalle interquartile</strong> [Q₁ ; Q₃] contient les 50 % des données centrales.<br>L\'<strong>écart interquartile</strong> e = Q₃ − Q₁.' },
+    { type: 'def', titre: 'Intervalle interquartile et écart interquartile',
+      texte: '• L\'<strong>intervalle interquartile</strong> [Q₁ ; Q₃] contient au moins <strong>50 % des valeurs</strong>.<br>• L\'<strong>écart interquartile</strong> = Q₃ − Q₁<br><br>Remarques :<br>• L\'écart interquartile mesure la dispersion autour de la médiane.<br>• Contrairement à l\'étendue, il <strong>élimine les valeurs extrêmes</strong>.<br>• On résume bien une série par le couple (médiane ; intervalle interquartile).' },
 
-    { type: 'def', titre: 'Diagramme en boîte (box plot)',
-      texte: 'Il représente graphiquement : x<sub>min</sub>, Q₁, M<sub>e</sub>, Q₃, x<sub>max</sub>.<br>La boîte s\'étend de Q₁ à Q₃. La médiane est tracée à l\'intérieur. Les "moustaches" s\'étendent jusqu\'aux valeurs extrêmes.' },
+    { type: 'exemple', titre: 'Calcul de la médiane et des quartiles',
+      texte: 'Reprenons les notes (N = 28) :<br><br><strong>Médiane</strong> : N = 28 (pair) → rangs 14 et 15.<br>Les effectifs cumulés : à 7 on est à 7, à 13 on est à 13, à 19 on est à 19.<br>Les rangs 14 et 15 correspondent à la valeur 7 → <strong>M<sub>e</sub> = 7</strong><br><br><strong>Q₁</strong> : rang N/4 = 7 (entier) → valeur de rang 7 = <strong>5</strong> (eff. cum. : 7 ≥ 7 ✓)<br><strong>Q₃</strong> : rang 3N/4 = 21 → valeur de rang 21 = <strong>8</strong> (eff. cum. : 25 ≥ 21 ✓)<br><br>Écart interquartile = 8 − 5 = <strong>3</strong>' },
 
-    { type: 'titre', niveau: 2, texte: '2. Paramètres de dispersion' },
+    { type: 'titre', niveau: 2, texte: 'B. Écart-type' },
 
     { type: 'formule', titre: 'Variance et écart-type',
-      texte: '<strong>Variance</strong> : <span class="math">V = Σnᵢ(xᵢ − x̄)² / N</span><br><strong>Écart-type</strong> : <span class="math">σ = √V</span><br><br>Plus σ est petit → données regroupées → série <strong>homogène</strong>.<br>Plus σ est grand → données dispersées → série <strong>hétérogène</strong>.' },
+      texte: 'La <strong>variance</strong> V est la moyenne des carrés des écarts des valeurs x<sub>i</sub> à la moyenne :<br><br><span class="math">V = (Σ n<sub>i</sub>(x<sub>i</sub> − x̄)²) / N</span><br><br>L\'<strong>écart-type</strong> σ est la racine carrée de la variance :<br><br><span class="math">σ = √V</span>' },
 
-    { type: 'exemple', titre: 'Comparaison par l\'écart-type',
-      texte: 'Classe A : x̄ = 12, σ = 1,5 (homogène)<br>Classe B : x̄ = 12, σ = 4,2 (hétérogène)<br>→ Même moyenne, mais la classe A est plus régulière.' },
+    { type: 'propriete', titre: 'Interprétation de l\'écart-type',
+      texte: '• L\'écart-type a la <strong>même unité</strong> que les valeurs de la série.<br>• Plus σ est <strong>petit</strong> → données concentrées autour de la moyenne → série <strong>homogène</strong>.<br>• Plus σ est <strong>grand</strong> → données dispersées → série <strong>hétérogène</strong>.<br>• Lorsque le diagramme est symétrique (forme de cloche), environ <strong>68 % des valeurs</strong> sont dans [x̄ − σ ; x̄ + σ].<br>• On résume bien une série par le couple (<strong>moyenne ; écart-type</strong>).' },
 
-    // ── II. POURCENTAGES ─────────────────────────────────────
-    { type: 'titre', niveau: 1, texte: 'II. Pourcentages' },
+    { type: 'attention', titre: 'Étendue vs Écart-type',
+      texte: '• L\'<strong>étendue</strong> tient compte uniquement des valeurs extrêmes → sensible aux valeurs aberrantes.<br>• L\'<strong>écart-type</strong> tient compte de <strong>toute la répartition</strong> → plus fin et plus fiable.<br><br>L\'écart interquartile est un bon compromis : il élimine les extrêmes mais ne tient compte que de 50 % de l\'effectif.' },
 
-    { type: 'titre', niveau: 2, texte: '1. Pourcentages simples' },
-
-    { type: 'formule', titre: 'Calculs de base',
-      texte: '<span class="math">a % = a / 100</span><br><br>• Trouver le <strong>pourcentage</strong> : <span class="math">t % = (Partie / Total) × 100</span><br>• Trouver la <strong>partie</strong> : <span class="math">Partie = (t / 100) × Total</span><br>• Trouver le <strong>total</strong> : <span class="math">Total = (Partie × 100) / t</span>' },
-
-    { type: 'titre', niveau: 2, texte: '2. Coefficient multiplicateur (CM)' },
-
-    { type: 'def', titre: 'Définition du CM',
-      texte: 'On appelle <strong>coefficient multiplicateur</strong> le rapport : <span class="math">CM = V<sub>f</sub> / V<sub>i</sub></span><br>Ainsi <span class="math">V<sub>f</sub> = CM × V<sub>i</sub></span> et <span class="math">V<sub>i</sub> = V<sub>f</sub> / CM</span>' },
-
-    { type: 'formule', titre: 'CM selon le type d\'évolution',
-      texte: '• <strong>Augmentation de a %</strong> : <span class="math">CM = 1 + a/100</span><br>&nbsp;&nbsp;Ex : +20 % → CM = 1,20<br><br>• <strong>Réduction de r %</strong> : <span class="math">CM = 1 − r/100</span><br>&nbsp;&nbsp;Ex : −15 % → CM = 0,85<br><br>• <strong>Retrouver le % depuis le CM</strong> :<br>&nbsp;&nbsp;CM > 1 → augmentation de (CM − 1) × 100 %<br>&nbsp;&nbsp;CM < 1 → réduction de (1 − CM) × 100 %' },
-
-    { type: 'formule', titre: 'Évolutions successives',
-      texte: '<span class="math">CM<sub>total</sub> = CM₁ × CM₂ × … × CM<sub>n</sub></span><br><br>⚠️ On <strong>multiplie</strong> les CM, on <strong>n\'additionne jamais</strong> les pourcentages !' },
-
-    { type: 'attention', titre: 'Piège classique',
-      texte: '+10 % puis −10 % ≠ 0 % de variation !<br>CM = 1,10 × 0,90 = 0,99 → c\'est une <strong>baisse de 1 %</strong>.<br><br>De même : −25 % puis +25 % → CM = 0,75 × 1,25 = 0,9375 → <strong>baisse de 6,25 %</strong>.' },
-
-    { type: 'exemple', titre: 'Application TVA',
-      texte: 'Prix HT = 80 €, TVA = 20 %<br>CM = 1 + 20/100 = 1,20<br>Prix TTC = 80 × 1,20 = <strong>96 €</strong><br><br>Inversement : TTC = 120 €, retrouver HT<br>HT = 120 / 1,20 = <strong>100 €</strong>' },
-
-    // ── III. PROBABILITÉS ────────────────────────────────────
-    { type: 'titre', niveau: 1, texte: 'III. Probabilités' },
-
-    { type: 'titre', niveau: 2, texte: '1. Vocabulaire' },
-
-    { type: 'def', titre: 'Expérience aléatoire',
-      texte: 'Expérience <strong>reproductible</strong> dont on ne peut pas prédire le résultat à l\'avance.<br>Exemples : lancer un dé, tirer une carte, tirer une boule dans une urne.' },
-
-    { type: 'def', titre: 'Univers et événements',
-      texte: '<strong>Univers Ω</strong> : ensemble de tous les résultats possibles de l\'expérience.<br><strong>Événement</strong> : toute partie de Ω (sous-ensemble).<br><strong>Card(A)</strong> : nombre d\'éléments de A (cardinal).<br><br>• Événement <strong>certain</strong> : Ω (se réalise toujours)<br>• Événement <strong>impossible</strong> : ∅ (ne se réalise jamais)' },
-
-    { type: 'titre', niveau: 2, texte: '2. Probabilité' },
-
-    { type: 'formule', titre: 'Loi de probabilité et équiprobabilité',
-      texte: '<strong>Loi de probabilité</strong> : on associe à chaque issue e<sub>i</sub> une probabilité p(e<sub>i</sub>) ≥ 0 avec Σp(e<sub>i</sub>) = 1.<br><br><strong>Équiprobabilité</strong> : toutes les issues ont la même probabilité.<br><span class="math">p(A) = Card(A) / Card(Ω)</span>' },
-
-    { type: 'titre', niveau: 2, texte: '3. Opérations sur les événements' },
-
-    { type: 'formule', titre: 'Événements complémentaires, union, intersection',
-      texte: '<table class="cours-table"><tr><th>Notation</th><th>Signification</th><th>Propriété</th></tr><tr><td>Ā (complément)</td><td>A ne se réalise pas</td><td>p(Ā) = 1 − p(A)</td></tr><tr><td>A ∩ B</td><td>A ET B se réalisent</td><td>—</td></tr><tr><td>A ∪ B</td><td>A OU B se réalise</td><td>p(A∪B) = p(A)+p(B)−p(A∩B)</td></tr></table>' },
-
-    { type: 'def', titre: 'Événements incompatibles',
-      texte: 'A et B sont <strong>incompatibles</strong> si A ∩ B = ∅ (ils ne peuvent pas se réaliser simultanément).<br>Dans ce cas : <span class="math">p(A ∪ B) = p(A) + p(B)</span>' },
-
-    { type: 'exemple', titre: 'Calcul de probabilité',
-      texte: 'On lance un dé équilibré. Ω = {1, 2, 3, 4, 5, 6}.<br>A = "obtenir un nombre pair" = {2, 4, 6}<br>B = "obtenir un multiple de 3" = {3, 6}<br><br>p(A) = 3/6 = 1/2<br>p(B) = 2/6 = 1/3<br>A ∩ B = {6} → p(A∩B) = 1/6<br>p(A∪B) = 1/2 + 1/3 − 1/6 = 3/6 + 2/6 − 1/6 = <strong>4/6 = 2/3</strong>' },
-
-    // ── IV. INTERVALLE DE FLUCTUATION ────────────────────────
-    { type: 'titre', niveau: 1, texte: 'IV. Intervalle de fluctuation' },
-
-    { type: 'def', titre: 'Loi des grands nombres',
-      texte: 'Lorsque le nombre de répétitions d\'une expérience tend vers l\'infini, la <strong>fréquence observée</strong> tend vers la <strong>probabilité théorique</strong>.<br>Plus n est grand, plus la fréquence est proche de p.' },
-
-    { type: 'formule', titre: 'Intervalle de fluctuation à 95 %',
-      texte: 'Si n ≥ 25 et p ∈ [0,2 ; 0,8], alors avec une probabilité d\'au moins 95 %, la fréquence f observée vérifie :<br><br><span class="math">f ∈ [p − 1/√n ; p + 1/√n]</span><br><br>Autrement dit : si f est en dehors de cet intervalle, le résultat est <strong>statistiquement anormal</strong>.' },
-
-    { type: 'attention', titre: 'Conditions d\'application',
-      texte: 'L\'intervalle de fluctuation ne s\'applique que si :<br>• n ≥ 25 (effectif suffisant)<br>• p ∈ [0,2 ; 0,8] (probabilité ni trop proche de 0 ni de 1)' },
-
-    { type: 'exemple', titre: 'Utilisation de l\'intervalle',
-      texte: 'On répète 100 fois un lancer de pièce équilibrée (p = 0,5).<br>Intervalle de fluctuation : [0,5 − 1/√100 ; 0,5 + 1/√100] = [0,4 ; 0,6]<br><br>On observe 38 "Face" → fréquence = 0,38.<br>0,38 ∉ [0,4 ; 0,6] → <strong>résultat anormal</strong>, la pièce est peut-être truquée.' },
+    { type: 'exemple', titre: 'Comparaison de deux classes par l\'écart-type',
+      texte: 'Classe A : x̄ = 12, σ = 1,5 → classe <strong>homogène</strong><br>Classe B : x̄ = 12, σ = 4,2 → classe <strong>hétérogène</strong><br><br>Même moyenne, mais les élèves de A ont des niveaux beaucoup plus proches.' },
   ],
 
 
