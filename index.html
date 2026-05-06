@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maths Seconde — Révisions</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════
+     EN-TÊTE GLOBAL
+══════════════════════════════════════════════════════════ -->
+<header class="app-header">
+  <h1>📚 Maths Seconde</h1>
+  <div class="header-actions">
+    <button class="btn-icon" id="btn-badges">🏅 Badges</button>
+    <button class="btn-icon" id="btn-reset">↺ Reset</button>
+  </div>
+</header>
+
+
+<!-- ══════════════════════════════════════════════════════
+     VUE 1 — DASHBOARD
+══════════════════════════════════════════════════════════ -->
+<section id="view-dashboard" class="view">
+  <div class="container">
+
+    <div class="dashboard-hero">
+      <h2>Révisions interactives</h2>
+      <p>Progresse niveau par niveau, du plus simple au plus complexe.</p>
+    </div>
+
+    <div class="chapters-grid">
+
+      <!-- Carte Stats -->
+      <div class="chapter-card" id="card-stats">
+        <div class="chapter-card-header">
+          <div class="chapter-card-icon" style="background:#e0e7ff">📊</div>
+          <div>
+            <div class="chapter-card-title">Statistiques<br>&amp; Probabilités</div>
+            <div class="chapter-card-sub">Chapitre 9</div>
+          </div>
+        </div>
+        <div class="stars"></div>
+        <div class="progress-bar"><div class="progress-fill" style="width:0%"></div></div>
+        <div class="progress-row">
+          <span>Progression</span>
+          <span class="progress-pct">0 %</span>
+        </div>
+        <div class="current-level">Niveau 1 — Mémoriser</div>
+      </div>
+
+      <!-- Carte Trigo -->
+      <div class="chapter-card" id="card-trigo">
+        <div class="chapter-card-header">
+          <div class="chapter-card-icon" style="background:#d1fae5">📐</div>
+          <div>
+            <div class="chapter-card-title">Trigonométrie</div>
+            <div class="chapter-card-sub">Chapitre 10</div>
+          </div>
+        </div>
+        <div class="stars"></div>
+        <div class="progress-bar"><div class="progress-fill" style="width:0%"></div></div>
+        <div class="progress-row">
+          <span>Progression</span>
+          <span class="progress-pct">0 %</span>
+        </div>
+        <div class="current-level">Niveau 1 — Mémoriser</div>
+      </div>
+
+    </div><!-- /chapters-grid -->
+
+    <div class="dashboard-stats">
+      <span>🏅 Badges obtenus</span>
+      <strong id="badge-count">0 / 11</strong>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════
+     VUE 2 — PAGE CHAPITRE
+══════════════════════════════════════════════════════════ -->
+<section id="view-chapter" class="view">
+  <div class="container">
+
+    <button class="btn-back" data-back="dashboard">← Retour</button>
+
+    <div class="chapter-hero">
+      <span id="chapter-icon">📊</span>
+      <div>
+        <div id="chapter-title">Titre</div>
+        <div id="chapter-subtitle">Chapitre</div>
+      </div>
+    </div>
+
+    <div class="chapter-actions">
+      <button class="btn" id="btn-positioning-test">🎯 Test de positionnement</button>
+      <button class="btn btn-secondary" id="btn-cours">📖 Voir le cours</button>
+      <button class="btn btn-secondary" id="btn-mindmap">🗺 Carte mentale</button>
+    </div>
+
+    <div id="levels-container"></div>
+
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════
+     VUE 3 — TEST DE POSITIONNEMENT
+══════════════════════════════════════════════════════════ -->
+<section id="view-positioning" class="view">
+  <div class="container">
+
+    <button class="btn-back" data-back="chapter">← Retour</button>
+
+    <div class="pos-header">
+      <div id="pos-title">Test de positionnement</div>
+      <div id="pos-subtitle"></div>
+    </div>
+
+    <!-- Zone questions -->
+    <div id="pos-questions-area">
+      <div class="pos-progress">
+        <div class="pos-progress-bar"><div id="pos-progress-fill"></div></div>
+        <div id="pos-progress-text">Question 1 / 10</div>
+      </div>
+
+      <div class="question-card">
+        <div id="pos-level-badge">Bloom niveau 1</div>
+        <div id="pos-question-text">Chargement…</div>
+        <div class="options-list" id="pos-options"></div>
+        <div id="pos-feedback" class="qcm-feedback" style="display:none"></div>
+      </div>
+    </div>
+
+    <!-- Zone résultat positionnement -->
+    <div id="pos-result-area" style="display:none" class="pos-result-area">
+      <div style="font-size:3rem;margin-bottom:12px">🎯</div>
+      <div id="pos-result-title"></div>
+      <p id="pos-result-detail"></p>
+      <button class="btn btn-full" id="btn-pos-start">Commencer</button>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════
+     VUE 4 — ACTIVITÉ (flashcards / QCM / exercices)
+══════════════════════════════════════════════════════════ -->
+<section id="view-activity" class="view">
+  <div class="container">
+
+    <button class="btn-back" data-back="chapter">← Retour</button>
+
+    <div class="activity-header">
+      <div id="activity-chapter-name"></div>
+      <div id="activity-level-name"></div>
+      <div id="activity-type-label"></div>
+    </div>
+
+    <!-- ── FLASHCARDS ── -->
+    <div id="area-flashcards" style="display:none">
+
+      <div class="act-progress">
+        <div class="act-progress-bar"><div class="act-progress-fill" id="fc-progress-fill"></div></div>
+        <span class="act-progress-text" id="fc-progress-text">1 / 15</span>
+      </div>
+
+      <div class="flashcard-area">
+        <div class="flashcard-stats">
+          <span class="stat-known">✓ Connu : <strong id="fc-known-count">0</strong></span>
+          <span class="stat-unknown">↺ À revoir : <strong id="fc-unknown-count">0</strong></span>
+        </div>
+
+        <div class="flashcard-scene">
+          <div id="flashcard">
+            <div class="fc-face fc-front">
+              <div id="fc-front-text">Chargement…</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div id="fc-back-text"></div>
+            </div>
+          </div>
+        </div>
+
+        <p class="fc-hint">Clique pour retourner la carte</p>
+
+        <div class="flashcard-actions">
+          <button class="btn" id="btn-fc-flip" onclick="flipCard()">Retourner 🔄</button>
+          <button id="btn-fc-known"   style="display:none" onclick="rateFlashcard(true)">✓ Je savais</button>
+          <button id="btn-fc-unknown" style="display:none" onclick="rateFlashcard(false)">↺ À revoir</button>
+        </div>
+      </div>
+    </div><!-- /flashcards -->
+
+    <!-- ── QCM ── -->
+    <div id="area-qcm" style="display:none">
+
+      <div class="act-progress">
+        <div class="act-progress-bar"><div class="act-progress-fill" id="qcm-progress-fill"></div></div>
+        <span class="act-progress-text" id="qcm-progress-text">1 / 7</span>
+      </div>
+
+      <div class="qcm-header">
+        <span>Questions</span>
+        <span id="qcm-score-text">0 juste</span>
+      </div>
+
+      <div class="question-card">
+        <div id="qcm-question">Chargement…</div>
+        <div class="options-list" id="qcm-options"></div>
+        <div id="qcm-feedback" class="qcm-feedback" style="display:none"></div>
+        <button id="btn-qcm-next" style="display:none">Suivant →</button>
+      </div>
+    </div><!-- /qcm -->
+
+    <!-- ── EXERCICES ── -->
+    <div id="area-exercise" style="display:none">
+
+      <div class="act-progress">
+        <div class="act-progress-bar"><div class="act-progress-fill" id="ex-progress-fill"></div></div>
+        <span class="act-progress-text" id="ex-progress-text">1 / 6</span>
+      </div>
+
+      <div class="ex-header">
+        <span>Exercices</span>
+        <span id="ex-score-text">0 juste</span>
+      </div>
+
+      <div class="question-card">
+        <div id="ex-question">Chargement…</div>
+        <input type="number" id="ex-input" step="any" placeholder="Réponse numérique">
+        <div id="ex-hint-text" style="display:none"></div>
+        <div class="ex-actions">
+          <button id="btn-ex-hint">💡 Indice</button>
+          <button id="btn-ex-validate">Valider ✓</button>
+        </div>
+        <div id="ex-feedback" class="qcm-feedback" style="display:none"></div>
+        <button id="btn-ex-next" style="display:none">Exercice suivant →</button>
+      </div>
+    </div><!-- /exercise -->
+
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════
+     VUE 5 — RÉSULTATS
+══════════════════════════════════════════════════════════ -->
+<section id="view-results" class="view">
+  <div class="container">
+
+    <div class="results-header">
+      <div id="res-chapter"></div>
+      <div id="res-level"></div>
+    </div>
+
+    <div class="score-ring-wrap">
+      <div id="res-score-circle"></div>
+      <div class="score-inner">
+        <span id="res-score-number">0%</span>
+      </div>
+    </div>
+
+    <div id="res-status"></div>
+    <div id="res-feedback"></div>
+
+    <div class="results-actions">
+      <button id="btn-res-next" style="color:white">Continuer →</button>
+      <button id="btn-res-retry" style="display:none">↺ Réessayer</button>
+      <button id="btn-res-mindmap">🗺 Voir la carte mentale</button>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════
+     VUE 6 — MINDMAP
+══════════════════════════════════════════════════════════ -->
+<section id="view-mindmap" class="view">
+  <div class="container" style="max-width:900px">
+
+    <div class="mindmap-header">
+      <button class="btn-back" id="btn-mindmap-back" data-back="chapter">← Retour</button>
+      <div id="mindmap-title">Carte mentale</div>
+    </div>
+
+    <div class="mindmap-container">
+      <svg id="mindmap-svg" viewBox="0 0 820 560"></svg>
+    </div>
+    <p class="mindmap-tip">💡 Clique sur un nœud blanc pour voir la définition ou la formule.</p>
+
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════
+     VUE 7 — BADGES
+══════════════════════════════════════════════════════════ -->
+<section id="view-badges" class="view">
+  <div class="container">
+
+    <button class="btn-back" data-back="dashboard">← Retour</button>
+
+    <div class="badges-header">
+      <h2>🏅 Mes badges</h2>
+      <div id="badges-total">0 / 11 badges obtenus</div>
+    </div>
+
+    <div id="badges-grid" class="badges-grid"></div>
+
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════
+     MODALS
+══════════════════════════════════════════════════════════ -->
+
+<!-- Badge débloqué -->
+<div id="badge-modal" class="modal-overlay">
+  <div class="modal-box">
+    <div class="modal-badge-title">🎉 Badge débloqué !</div>
+    <span class="modal-badge-icon" id="badge-modal-icon">🏆</span>
+    <div id="badge-modal-name">Nom du badge</div>
+    <div id="badge-modal-desc">Description</div>
+    <button id="btn-badge-close">Super !</button>
+  </div>
+</div>
+
+<!-- Confirmation reset -->
+<div id="reset-modal" class="modal-overlay">
+  <div class="modal-box">
+    <h3>⚠️ Réinitialiser ?</h3>
+    <p>Toute ta progression et tes badges seront effacés. Cette action est irréversible.</p>
+    <div class="reset-actions">
+      <button id="btn-reset-confirm">Tout effacer</button>
+      <button id="btn-reset-cancel">Annuler</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════
+     VUE 8 — COURS
+══════════════════════════════════════════════════════════ -->
+<section id="view-cours" class="view">
+  <div class="container" style="max-width:760px">
+
+    <div class="cours-header">
+      <button class="btn-back" data-back="chapter">← Retour</button>
+      <div>
+        <div id="cours-title">Cours</div>
+        <div id="cours-subtitle" style="color:var(--text-light);font-size:.85rem"></div>
+      </div>
+      <div id="cours-toc-btn-wrap">
+        <button class="btn-icon" id="btn-cours-toc" onclick="toggleTOC()">☰ Plan</button>
+      </div>
+    </div>
+
+    <!-- Sommaire (masqué par défaut) -->
+    <div id="cours-toc" style="display:none"></div>
+
+    <!-- Contenu du cours -->
+    <div id="cours-content"></div>
+
+    <div style="text-align:center;margin-top:32px">
+      <button class="btn" id="btn-cours-start-level" style="color:white">
+        Commencer les exercices →
+      </button>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── Scripts ─────────────────────────────────────────── -->
+<script src="js/data.js"></script>
+<script src="js/cours.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/mindmap.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>
